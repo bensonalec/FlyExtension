@@ -1,0 +1,66 @@
+{
+  "name": "fly-keepalive",
+  "displayName": "Fly Keep-Alive",
+  "description": "Keeps a Fly.io scale-to-zero dev box warm by pinging its public URL through the Fly proxy while you work.",
+  "version": "0.1.0",
+  "publisher": "alec",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "flyKeepAlive.pingNow",
+        "title": "Fly Keep-Alive: Ping now"
+      },
+      {
+        "command": "flyKeepAlive.toggle",
+        "title": "Fly Keep-Alive: Toggle on/off"
+      }
+    ],
+    "configuration": {
+      "title": "Fly Keep-Alive",
+      "properties": {
+        "flyKeepAlive.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Master switch for the keep-alive heartbeat."
+        },
+        "flyKeepAlive.url": {
+          "type": "string",
+          "default": "https://alec-devbox.fly.dev/",
+          "description": "Public URL to ping. Must be the app's *.fly.dev hostname so the request transits the Fly proxy (a localhost/private address will NOT keep the box alive)."
+        },
+        "flyKeepAlive.pingIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "description": "How often to ping while active. Keep this shorter than Fly's autostop idle window."
+        },
+        "flyKeepAlive.idleTimeoutMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 0,
+          "description": "Pause pinging after this many minutes with no window focus or editor activity, so the box can scale to zero when you walk away. 0 = never pause (ping as long as VS Code is open)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.24.0"
+  }
+}

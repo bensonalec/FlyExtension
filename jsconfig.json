@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2021",
+    "checkJs": true,
+    "lib": ["es2021"]
+  },
+  "exclude": ["node_modules"]
+}

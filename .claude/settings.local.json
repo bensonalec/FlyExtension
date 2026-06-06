@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npm install *)",
+      "Bash(npx --yes @vscode/vsce package)",
+      "Bash(rm -f *.vsix)",
+      "Bash(npx --yes @vscode/vsce package --allow-missing-repository)",
+      "Bash(node -e \"require\\('./extension.js'\\); console.log\\('extension.js loads OK \\(exports activate/deactivate\\)'\\)\")",
+      "Bash(node --check extension.js)",
+      "Bash(ps -e -o pid,ppid,user,comm --forest)",
+      "Read(//workspace/**)",
+      "Read(//etc/**)",
+      "Bash(ps -e -o pid,ppid,user,args)",
+      "Bash(awk '$2==1')",
+      "Read(//home/dev/**)",
+      "Bash(ls -la /entrypoint.sh /init.sh /start.sh /usr/local/bin/entrypoint* /home/dev/.config/code-server/)",
+      "Bash(ps -o pid,ppid,args -p 1224,7689)",
+      "WebSearch"
+    ]
+  }
+}
